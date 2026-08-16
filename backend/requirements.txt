@@ -1,0 +1,10 @@
+fastapi==0.141.1
+uvicorn[standard]==0.34.0
+pandas==2.2.3
+numpy==2.2.1
+scikit-learn==1.6.1
+pydantic==2.13.0
+pydantic-settings==2.7.1
+python-multipart==0.0.20
+SQLAlchemy==2.0.36
+pyarrow==18.1.0

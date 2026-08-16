@@ -1,0 +1,34 @@
+# Ruff configuration — lint + format for the Python codebase.
+line-length = 120
+target-version = "py312"
+extend-exclude = ["data", "docs", ".venv"]
+
+[lint]
+select = [
+    "E",    # pycodestyle errors
+    "F",    # pyflakes
+    "I",    # import sorting
+    "UP",   # pyupgrade
+    "B",    # bugbear
+    "C4",   # comprehensions
+    "SIM",  # simplify
+    "RUF",  # ruff-specific
+]
+ignore = [
+    "E501",    # line length is handled by the formatter
+    "B008",    # FastAPI uses callables in argument defaults by design
+    "RUF012",  # mutable class attrs: not relevant to these dataclasses
+    "SIM108",  # ternaries are not always more readable
+]
+
+[lint.per-file-ignores]
+"backend/tests/*" = ["S101"]          # asserts are the point of tests
+# Audit scripts are linear browser-driving scripts; compact `a; b` steps and
+# throwaway unpacked values keep them readable.
+"scripts/audit_*.py" = ["E702", "RUF059"]
+"scripts/generate_demo_data.py" = ["RUF059"]
+"backend/app/analytics/engine.py" = ["SLF001"]
+
+[format]
+quote-style = "double"
+indent-style = "space"

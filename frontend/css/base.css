@@ -1,0 +1,187 @@
+/* ============================================================
+   Reset, base elements, layout shell, typography, utilities
+   ============================================================ */
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: var(--fs-base);
+  line-height: var(--lh-normal);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5 { margin: 0; font-weight: var(--fw-semibold); line-height: var(--lh-tight); letter-spacing: -0.015em; }
+h1 { font-size: var(--fs-2xl); }
+h2 { font-size: var(--fs-xl); }
+h3 { font-size: var(--fs-lg); }
+h4 { font-size: var(--fs-md); }
+p { margin: 0; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: none; padding: 0; }
+button:disabled { cursor: not-allowed; opacity: 0.55; }
+
+svg { display: block; }
+canvas { display: block; }
+
+/* The hidden attribute must beat component display rules (.filters-bar uses
+   display:flex, which would otherwise override it). */
+[hidden] { display: none !important; }
+
+/* Accessible focus: always visible, never removed. */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: var(--r-sm);
+}
+:focus:not(:focus-visible) { outline: none; }
+
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+  /* Without this, wide content (e.g. the screen-reader data tables rendered
+     alongside each chart) still participates in layout and pushes the document
+     wider than the viewport on small screens. */
+  max-width: 1px;
+  max-height: 1px;
+  left: 0; top: 0;
+}
+
+/* `table` ignores width/max-width unless the layout algorithm is fixed, so an
+   .sr-only <table> still expands to its intrinsic content width and widens the
+   document. Forcing fixed layout keeps the chart data tables available to
+   screen readers while genuinely removing them from visual layout. */
+table.sr-only,
+.sr-only table {
+  table-layout: fixed;
+  width: 1px;
+}
+
+.skip-link {
+  position: absolute;
+  top: -60px; left: var(--sp-4);
+  z-index: var(--z-toast);
+  background: var(--surface);
+  color: var(--text);
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-lg);
+  font-weight: var(--fw-semibold);
+  transition: top var(--dur) var(--ease);
+}
+.skip-link:focus { top: var(--sp-4); text-decoration: none; }
+
+/* ---------------------------------------------------- app shell */
+.app {
+  display: grid;
+  grid-template-columns: var(--sidebar-w) 1fr;
+  min-height: 100vh;
+}
+
+.main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.content {
+  flex: 1;
+  padding: var(--sp-6) var(--sp-7) var(--sp-9);
+  max-width: var(--content-max);
+  width: 100%;
+  margin: 0 auto;
+  min-width: 0;
+}
+
+/* ---------------------------------------------------- typography */
+.page-title { font-size: var(--fs-2xl); font-weight: var(--fw-semibold); letter-spacing: -0.02em; }
+.page-subtitle { color: var(--text-muted); font-size: var(--fs-md); margin-top: var(--sp-1); }
+
+.section-title { font-size: var(--fs-lg); font-weight: var(--fw-semibold); letter-spacing: -0.01em; }
+.section-sub { color: var(--text-muted); font-size: var(--fs-sm); margin-top: 2px; }
+
+.eyebrow {
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--text-subtle);
+}
+
+.muted { color: var(--text-muted); }
+.subtle { color: var(--text-subtle); }
+.mono { font-family: var(--font-mono); font-size: var(--fs-sm); }
+.nowrap { white-space: nowrap; }
+.tnum { font-variant-numeric: tabular-nums; }
+
+/* ---------------------------------------------------- grid utils */
+.grid { display: grid; gap: var(--sp-5); }
+.grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+/* Asymmetric two-column splits (main content + side panel). These collapse to
+   a single column on narrow screens — never hardcode the ratio inline. */
+.split-2-1 { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+.split-21-1 { grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr); }
+.split-12-1 { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+.split-1-125 { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
+
+/* Auto-fitting metric tiles. auto-fit + minmax can still overflow when the
+   minimum exceeds the available width, so the minimum is clamped. */
+.grid-auto { grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); }
+.grid-auto-sm { grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); }
+.stack { display: flex; flex-direction: column; gap: var(--sp-5); }
+/* Rows wrap by default: badge/metric groups must never force the page wider
+   than the viewport. Use .nowrap-row where a single line is required. */
+.row { display: flex; align-items: center; gap: var(--sp-3); flex-wrap: wrap; }
+.row-between { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); flex-wrap: wrap; }
+.nowrap-row { flex-wrap: nowrap; }
+.wrap { flex-wrap: wrap; }
+.flex-1 { flex: 1; min-width: 0; }
+
+.mt-2 { margin-top: var(--sp-2); }
+.mt-3 { margin-top: var(--sp-3); }
+.mt-4 { margin-top: var(--sp-4); }
+.mt-5 { margin-top: var(--sp-5); }
+.mt-6 { margin-top: var(--sp-6); }
+.mb-4 { margin-bottom: var(--sp-4); }
+
+/* ---------------------------------------------------- responsive */
+@media (max-width: 1240px) {
+  .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 1024px) {
+  .app { grid-template-columns: 1fr; }
+  .content { padding: var(--sp-5) var(--sp-5) var(--sp-9); }
+  .split-21-1, .split-2-1 { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 760px) {
+  .grid-2, .grid-3, .grid-4,
+  .split-2-1, .split-21-1, .split-12-1, .split-1-125 { grid-template-columns: minmax(0, 1fr); }
+  .content { padding: var(--sp-4) var(--sp-4) var(--sp-10); }
+  :root { --card-pad: var(--sp-4); --fs-3xl: 28px; --fs-4xl: 34px; --fs-2xl: 22px; }
+}

@@ -1,0 +1,14 @@
+# ---------------------------------------------------------------------------
+# Optional: serve the frontend from nginx and proxy /api to the backend.
+# Used by the `edge` profile in docker-compose. The default single-container
+# setup serves the frontend directly from FastAPI, which is simpler.
+# ---------------------------------------------------------------------------
+FROM nginx:1.27-alpine
+
+COPY frontend/ /usr/share/nginx/html/
+COPY docker/nginx.conf /etc/nginx/conf.d/default.conf
+
+EXPOSE 80
+
+HEALTHCHECK --interval=30s --timeout=5s --retries=3 \
+    CMD wget -qO- http://localhost/ >/dev/null 2>&1 || exit 1

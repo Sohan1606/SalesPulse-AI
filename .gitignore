@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Secrets & local config
+.env
+.env.*
+!.env.example
+
+# Data artifacts. The demo dataset is ~11 MB and fully reproducible from a
+# fixed seed, so the generator is committed and the CSV is not:
+#   python scripts/generate_demo_data.py
+data/*.db
+data/demo/*.csv
+data/uploads/*
+data/artifacts/*
+!data/uploads/.gitkeep
+!data/artifacts/.gitkeep
+!data/demo/.gitkeep
+
+# Local audit / tooling caches (Playwright browsers, pip cache — hundreds of MB)
+.playwright/
+.cache/
+ms-playwright/
+
+# Node / tooling
+node_modules/
+dist/
+build/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

@@ -1,0 +1,120 @@
+/* ============================================================
+   Chart-specific presentation
+   ============================================================ */
+
+/* Horizontal bar list (regions, categories, products, importance) */
+.bar-list { display: flex; flex-direction: column; gap: var(--sp-4); }
+
+.bar-row { display: flex; flex-direction: column; gap: var(--sp-2); min-width: 0; }
+
+.bar-row-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  font-size: var(--fs-base);
+  min-width: 0;
+}
+
+.bar-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+  flex: 1;
+}
+
+.bar-values {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-3);
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.bar-track {
+  height: 8px;
+  background: var(--surface-sunken);
+  border-radius: var(--r-pill);
+  overflow: hidden;
+}
+.bar-track > i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  transition: width var(--dur-slow) var(--ease-out);
+}
+
+/* Donut + legend */
+.donut-wrap {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-6);
+  flex-wrap: wrap;
+}
+.donut-wrap > svg { flex: none; }
+
+.donut-legend {
+  flex: 1;
+  min-width: 170px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  font-size: var(--fs-base);
+}
+.donut-legend li {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-width: 0;
+}
+.donut-legend li .flex-1 {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.donut-legend b { font-variant-numeric: tabular-nums; }
+
+/* Scatter dots: keyboard focus must be visible */
+/* Focus lands on the <g>, so it must carry its own visible indicator —
+   styling only the inner <circle> leaves keyboard users with no outline. */
+.scatter-dot { cursor: pointer; }
+.scatter-dot:focus { outline: none; }
+.scatter-dot:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+  border-radius: var(--r-sm);
+}
+.scatter-dot circle { transition: fill-opacity var(--dur-fast) var(--ease); }
+.scatter-dot:hover circle { fill-opacity: 0.9; }
+.scatter-dot:focus-visible circle {
+  fill-opacity: 0.95;
+  stroke: var(--text);
+  stroke-width: 2.5;
+}
+
+/* Markdown lists rendered inside assistant answers */
+.md-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  margin-top: var(--sp-2);
+}
+.md-list li {
+  position: relative;
+  padding-left: var(--sp-4);
+  line-height: var(--lh-normal);
+}
+.md-list li::before {
+  content: "•";
+  position: absolute;
+  left: 4px;
+  color: var(--accent);
+}
+
+.answer-body p + p { margin-top: var(--sp-2); }
+
+@media (max-width: 760px) {
+  .donut-wrap { gap: var(--sp-4); justify-content: center; }
+  .donut-legend { min-width: 100%; }
+  .bar-values { gap: var(--sp-2); }
+}

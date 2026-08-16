@@ -1,0 +1,133 @@
+/* ============================================================
+   SalesPulse AI — Design tokens
+   Single source of truth. No component may invent a raw value.
+   ============================================================ */
+
+:root {
+  /* ---- Colour ------------------------------------------------ */
+  --bg: #f0f0f0;
+  --surface: #ffffff;
+  --surface-warm: #fffaf6;
+  --surface-sunken: #f7f7f7;
+
+  --text: #282828;
+  --text-muted: #777777;
+  --text-subtle: #9a9a9a;
+  --text-inverse: #ffffff;
+
+  --accent: #ff6900;
+  --accent-hover: #e85f00;
+  --accent-press: #cc5400;
+  --accent-soft: #ffdfca;
+  --accent-tint: #fff2e8;
+
+  --success: #4d8c35;
+  --success-soft: #e8f2e3;
+  --warning: #b7791f;
+  --warning-soft: #fdf3e0;
+  --danger: #c0392b;
+  --danger-soft: #fbeae8;
+  --info: #2c6e9b;
+  --info-soft: #e7f1f7;
+
+  --border: #e6e2de;
+  --border-warm: #f2e3d7;
+  --border-strong: #d8d2cc;
+
+  /* Data-visualisation ramp — warm, restrained, colour-blind safe order */
+  --viz-1: #ff6900;
+  --viz-2: #f7a072;
+  --viz-3: #4d8c35;
+  --viz-4: #2c6e9b;
+  --viz-5: #b7791f;
+  --viz-6: #9b6a9b;
+  --viz-7: #c0392b;
+  --viz-8: #6c8ea4;
+
+  /* ---- Spacing scale (4px base) ------------------------------ */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-7: 32px;
+  --sp-8: 40px;
+  --sp-9: 48px;
+  --sp-10: 64px;
+
+  /* ---- Radius ------------------------------------------------ */
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 14px;
+  --r-xl: 20px;
+  --r-pill: 999px;
+
+  /* ---- Typography -------------------------------------------- */
+  --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+    "Liberation Mono", monospace;
+
+  --fs-xs: 11px;
+  --fs-sm: 12px;
+  --fs-base: 13px;
+  --fs-md: 14px;
+  --fs-lg: 16px;
+  --fs-xl: 20px;
+  --fs-2xl: 26px;
+  --fs-3xl: 34px;
+  --fs-4xl: 44px;
+
+  --lh-tight: 1.15;
+  --lh-snug: 1.35;
+  --lh-normal: 1.55;
+
+  --fw-normal: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  /* ---- Elevation (soft, never heavy) ------------------------- */
+  --shadow-xs: 0 1px 2px rgba(40, 40, 40, 0.04);
+  --shadow-sm: 0 1px 3px rgba(40, 40, 40, 0.06), 0 1px 2px rgba(40, 40, 40, 0.04);
+  --shadow-md: 0 4px 12px rgba(40, 40, 40, 0.07);
+  --shadow-lg: 0 12px 28px rgba(40, 40, 40, 0.10);
+  --shadow-accent: 0 4px 14px rgba(255, 105, 0, 0.22);
+
+  /* ---- Controls ---------------------------------------------- */
+  --control-h: 34px;
+  --control-h-sm: 28px;
+  --control-h-lg: 40px;
+  --card-pad: var(--sp-6);
+  --card-pad-sm: var(--sp-4);
+
+  /* ---- Layout ------------------------------------------------ */
+  --sidebar-w: 232px;
+  --topbar-h: 60px;
+  --content-max: 1560px;
+
+  /* ---- Motion ------------------------------------------------ */
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 120ms;
+  --dur: 200ms;
+  --dur-slow: 380ms;
+
+  --z-sticky: 20;
+  --z-drawer: 60;
+  --z-modal: 80;
+  --z-toast: 100;
+}
+
+/* Respect user motion preferences everywhere. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
